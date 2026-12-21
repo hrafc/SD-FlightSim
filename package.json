@@ -1,0 +1,14 @@
+{
+  "name": "sky-dominance",
+  "version": "1.11.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup-vendor.mjs",
+    "start": "npx --yes http-server . -p 8000 -c-1",
+    "test": "node tests/tvc.test.mjs && node tests/aircraft-animation.test.mjs && node tests/operations.test.mjs && node tests/combat.test.mjs && node tests/departures.test.mjs && node tests/islands.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}

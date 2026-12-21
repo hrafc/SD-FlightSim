@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a20"><title>SKY DOMINANCE</title><link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css?v=1.11.0"></head><body><canvas id="view"></canvas><div id="shade"></div><div id="loading"><div class="mark">SD<span> / FLIGHT SYSTEMS</span></div><h1>SKY<br>DOMINANCE<span>.</span></h1><p id="loadText">Initializing flight systems...</p><div class="progress"><i id="loadBar"></i></div><p class="tiny">WEBGL • FLIGHT SIMULATION • BUILD 23 / V1.11.0</p><button id="retry" hidden>RETRY</button></div><main id="menu" hidden><header><div class="mark">SD<span> / SKY DOMINANCE</span></div><div class="topright"><span class="tiny">PILOT ACCOUNT</span><strong id="wallet">0 CR</strong><button id="install" hidden>INSTALL</button></div></header><aside><p class="eyebrow">FLIGHT OPERATIONS / 01</p><h1>SKY<br>DOMINANCE<span>.</span></h1><nav id="nav"></nav><p class="tiny footer">SINGLE PLAYER / OFFLINE READY<br>ENDLESS ARCADE COMBAT • FREE FLIGHT</p></aside><section id="panel"></section><div id="aircraftLabel"><span class="eyebrow">CURRENT AIRFRAME / V1.11.0</span><h2 id="heroName">HAWK T1</h2><p id="heroDesc"></p><span class="tiny">DRAG TO ORBIT • SCROLL TO ZOOM</span><div><button id="tvcTest" hidden>TEST TVC NOZZLES</button></div></div></main><dialog id="departure" aria-labelledby="departureTitle">
+  <div class="dep-head">
+    <div>
+      <span class="eyebrow">FREE FLIGHT &nbsp;/&nbsp; <span id="departureJet"></span></span>
+      <h2 id="departureTitle">Choose departure</h2>
+    </div>
+    <button id="depBack" type="button" aria-label="Back to flight modes">BACK <kbd>ESC</kbd></button>
+  </div>
+  <div class="dep-options">
+    <button type="button" data-start="airport" aria-keyshortcuts="1" autofocus>
+      <span class="dep-view"><img src="assets/airbase.webp" alt=""><b>01</b></span>
+      <span class="dep-copy">
+        <span class="eyebrow">FALCON AIRBASE</span>
+        <strong>Airport <span>↗</span></strong>
+        <span class="dep-info">Start inside the hangar. Taxi via A and A1 to the runway.</span>
+        <span class="dep-spec">HANGAR START &nbsp; / &nbsp; 2,400 M RUNWAY</span>
+      </span>
+    </button>
+    <button type="button" data-start="carrier" aria-keyshortcuts="2">
+      <span class="dep-view"><img src="assets/carrier.webp" alt=""><b>02</b></span>
+      <span class="dep-copy">
+        <span class="eyebrow">CV-01 RESOLUTE &nbsp;·&nbsp; TYPE 004</span>
+        <strong>Aircraft carrier <span>↗</span></strong>
+        <span class="dep-info">Start at the stern. Use the full deck for an assisted takeoff.</span>
+        <span class="dep-spec">STERN START &nbsp; / &nbsp; 328 M DECK</span>
+      </span>
+    </button>
+  </div>
+</dialog><div id="hud" hidden><div class="hudtop"><div><span id="modeLabel">FREE FLIGHT</span><strong id="hudPlane"></strong></div><div class="heading"><div id="compass"></div><b id="heading">000° N</b></div><div class="right"><span id="flightTime">00:00</span><strong id="hudCoins">0 CR</strong></div></div><div class="readout left"><small>IAS / KMH</small><strong id="speed">000</strong><span id="mach">M 0.00</span><small>THROTTLE</small><div class="bar"><i id="throttleBar"></i></div><span id="throttle">0%</span><small>FUEL</small><div class="bar"><i id="fuelBar"></i></div><span id="fuel">100%</span></div><div class="readout rightread"><small>ALT / M</small><strong id="alt">000</strong><span id="vs">V/S +0</span><small>LOAD FACTOR</small><strong id="gforce">1.0 G</strong><span id="gear">GEAR DOWN</span><span id="flaps">FLAPS 1</span></div><div id="horizon"><div class="ladder" id="ladder"><span>20 ───── 20</span><span>10 ───── 10</span><span>─── ─ ───</span><span>−10 ───── −10</span><span>−20 ───── −20</span></div><div class="reticle">⌞　+　⌟</div></div><div id="aim"></div><div id="warning"></div><div id="objective"></div><canvas id="cockpitCanvas" aria-hidden="true"></canvas><div class="bottomhud"><div><span id="cameraLabel">CHASE CAM</span> <span id="zoomLabel">ZOOM 100%</span><div id="trickLabel">TRICK MODE OFF · NORMAL ASSIST</div><div id="tvcLabel" hidden></div><p class="tiny">SHIFT / CTRL throttle · SPACE boost · G gear · F flaps · C camera · B brake · Z trick mode · WHEEL zoom · ESC pause</p></div><canvas id="map" width="170" height="170"></canvas></div><div id="combatHUD" hidden><div id="combatTargets"></div><div id="combatAlert"></div><div id="combatConsole"><div id="combatStatus"></div><div class="combat-integrity"><i id="combatHP"></i></div><div class="combat-weapons"><span data-weapon="missile"><b>1</b> MISSILES ∞</span><span data-weapon="gun"><b>2</b> ROUNDS ∞</span><span data-weapon="flare"><b>3</b> FLARES ∞</span></div><small>LMB · FIRE / DEPLOY</small></div></div><div id="fps"></div></div><div id="toast" aria-live="polite"></div><div id="modal" hidden><div class="dialog" id="dialog"></div></div><script type="module" src="game.js?v=1.11.0"></script></body></html>

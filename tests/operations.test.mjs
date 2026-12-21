@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {AIRCRAFT} from '../aircraft.js';
+import {airportAt,groundAt} from '../world.js';
+import {AudioEngine} from '../audio.js';
+const source=readFileSync(new URL('../game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'').replace(/\ninit\(\);\s*$/,'');
+const nodes=new Map();const getElementById=id=>{if(!nodes.has(id))nodes.set(id,{classList:{add(){},remove(){},toggle(){}},addEventListener(){},style:{}});return nodes.get(id)};
+const document={getElementById,addEventListener(){},querySelectorAll(){return []}};
+const ctx=vm.createContext({AIRCRAFT,AudioEngine,document,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},structuredClone,performance,console,assert,airportAt,groundAt});
+vm.runInContext(source+`\n
+ tab='MISSIONS';renderPanel();assert($('panel').innerHTML.includes('Supersonic passenger service'));assert($('panel').innerHTML.includes('Trans-island passenger arrival'));assert($('panel').innerHTML.includes('mission-shop:concorde'));
+ const cruise=MODES.find(m=>m.id==='concorde_cruise'),arrival=MODES.find(m=>m.id==='concorde_arrival');assert.equal(selectMissionAircraft(cruise),null);save.owned.push('concorde');renderPanel();assert($('panel').innerHTML.includes('launch:concorde_cruise'));assert($('panel').innerHTML.includes('launch:concorde_arrival'));assert.equal(selectMissionAircraft(cruise).id,'concorde');assert.equal(save.selected,'concorde');
+ mode=cruise;s={airborne:true,active:true,completed:false,failed:false,progress:0,pos:{y:17100},speed:605};let paid=0;reward=(n)=>paid+=n;achievements=()=>{};mission(29,{});assert.equal(paid,0);s.speed=580;mission(1,{});assert.equal(s.progress,0);s.speed=605;mission(30,{});mission(1,{});assert.equal(paid,10000);
+ mode=arrival;s.completed=false;const target=airportAt(...arrival.airport);assert(landingTargetMatches(arrival,groundAt(target.x,target.z,[])));assert(!landingTargetMatches(arrival,groundAt(0,0,[])));if(landingTargetMatches(arrival,groundAt(target.x,target.z,[])))missionComplete();assert.equal(paid,14000);missionComplete();assert.equal(paid,14000);
+ const bomber=AIRCRAFT.find(x=>x.id==='b2');assert.equal(bomber.span,52.43);assert(!modeAllowed(MODES.find(m=>m.id==='carrier'),bomber));assert(!bomber.boost);
+ const blackbird=AIRCRAFT.find(x=>x.id==='sr71');assert(blackbird.max>=950&&blackbird.ceiling>=24000&&blackbird.boost);assert(!modeAllowed(MODES.find(m=>m.id==='carrier'),blackbird));
+ const sr=MODES.find(m=>m.id==='sr71_cruise');renderPanel();assert($('panel').innerHTML.includes('Blackbird Mach 3 cruise'));assert($('panel').innerHTML.includes('mission-shop:sr71'));assert.equal(selectMissionAircraft(sr),null);save.owned.push('sr71');renderPanel();assert($('panel').innerHTML.includes('launch:sr71_cruise'));assert.equal(selectMissionAircraft(sr).id,'sr71');
+ mode=sr;s={airborne:true,active:true,completed:false,failed:false,progress:0,pos:{y:23500},speed:900};mission(20,{});assert.equal(paid,14000);s.pos.y=22000;mission(1,{});assert.equal(s.progress,0);s.pos.y=23500;mission(30,{});mission(1,{});assert.equal(paid,29000);
+ console.log('SR-71 catalog, mission visibility, ownership, selection, altitude reset and reward passed.');
+ console.log('Both Concorde mission cards, purchase gating, automatic selection, cruise hold/reset and payout, eastern runway target and payout passed.');`,ctx);
